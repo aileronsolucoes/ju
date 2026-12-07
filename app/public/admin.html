@@ -51,6 +51,23 @@
       </div>
 
       <div class="pagina" id="aba-compradoras" hidden>
+        <div class="cartao">
+          <h2>Bloquear ou liberar acesso</h2>
+          <p class="sub">Use quando o reembolso for feito por fora da plataforma de vendas (Pix direto) ou para corrigir um acesso.</p>
+          <form id="form-acesso" class="filtros">
+            <input type="email" id="acesso-email" placeholder="E-mail da compra" required>
+            <select id="acesso-tipo" aria-label="Acesso">
+              <option value="tudo">Tudo (app, Ju e extras)</option>
+              <option value="principal">App do Protocolo Chia 4S</option>
+              <option value="upsell1">Ju (4S Consultório)</option>
+              <option value="sustentar">Extra 5S Sustentar</option>
+              <option value="pele_firme">Extra Pele Firme</option>
+              <option value="cozinha_4s">Extra Cozinha 4S</option>
+            </select>
+            <button class="btn-leve" type="submit" data-ativo="0">Bloquear</button>
+            <button class="btn-leve" type="submit" data-ativo="1">Liberar</button>
+          </form>
+        </div>
         <form id="form-busca" class="filtros">
           <input type="search" id="busca" placeholder="Buscar por e-mail ou nome">
           <button class="btn-leve" type="submit">Buscar</button>
