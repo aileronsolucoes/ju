@@ -76,16 +76,17 @@ function listaEnv(nome, padrao) {
 }
 
 // Mapa produto -> acesso. Configurável por variável de ambiente (nomes ou IDs separados por vírgula).
+// Os IDs no padrão são os produtos da Kiwify (Dezembro/2026); o nome continua valendo para a Cakto.
 export function classificarProduto(produtoId, produtoNome) {
   const id = normalizar(produtoId);
   const nome = normalizar(produtoNome);
   const casa = (lista) => lista.some((t) => (id && id === t) || (nome && nome.includes(t)));
   // Ordem importa: o nome do upsell também pode conter "4s".
-  if (casa(listaEnv('PRODUTOS_UPSELL1', 'consultorio'))) return 'upsell1';
-  if (casa(listaEnv('PRODUTOS_SUSTENTAR', 'sustentar'))) return 'sustentar';
-  if (casa(listaEnv('PRODUTOS_PELE_FIRME', 'pele firme'))) return 'pele_firme';
-  if (casa(listaEnv('PRODUTOS_COZINHA', 'cozinha 4s'))) return 'cozinha_4s';
-  if (casa(listaEnv('PRODUTOS_PRINCIPAL', 'chia 4s'))) return 'principal';
+  if (casa(listaEnv('PRODUTOS_UPSELL1', 'consultorio,f228e680-f1d9-11f1-a082-c5c0c5cb3255'))) return 'upsell1';
+  if (casa(listaEnv('PRODUTOS_SUSTENTAR', 'sustentar,f2fd4d80-f1d9-11f1-a4d8-3f8eecee65af'))) return 'sustentar';
+  if (casa(listaEnv('PRODUTOS_PELE_FIRME', 'pele firme,f3ce3210-f1d9-11f1-907f-6bef37420f74'))) return 'pele_firme';
+  if (casa(listaEnv('PRODUTOS_COZINHA', 'cozinha 4s,f4de6990-f1d9-11f1-add3-f568436da764'))) return 'cozinha_4s';
+  if (casa(listaEnv('PRODUTOS_PRINCIPAL', 'chia 4s,f2ceea50-f1b4-11f1-add3-f568436da764'))) return 'principal';
   return null;
 }
 
