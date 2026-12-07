@@ -84,7 +84,7 @@ async function carregarCompradoras() {
         : c.upsell1 ? '<span class="selo venc">Ju vencida</span>' : '<span class="selo">Sem Ju</span>';
       return `<div class="comp">
         <div class="comp-info"><div class="comp-nome">${escapar(c.nome || 'Sem nome')}</div><div class="comp-email">${escapar(c.email)}</div></div>
-        <div class="selos">${c.principal ? '<span class="selo ok">Chia 4S</span>' : ''}${ju}</div>
+        <div class="selos">${c.principal ? '<span class="selo ok">Chia 4S</span>' : '<span class="selo">Sem app</span>'}${ju}${(c.outros_produtos || []).map((p) => `<span class="selo ok">${escapar({ sustentar: '5S Sustentar', pele_firme: 'Pele Firme', cozinha_4s: 'Cozinha 4S' }[p] || p)}</span>`).join('')}</div>
       </div>`;
     }).join('');
   } catch (e) {
@@ -93,6 +93,25 @@ async function carregarCompradoras() {
   }
 }
 $('#form-busca').addEventListener('submit', (ev) => { ev.preventDefault(); carregarCompradoras(); });
+
+const NOMES_ACESSO = { tudo: 'todos os acessos', principal: 'o app', upsell1: 'a Ju', sustentar: 'o 5S Sustentar', pele_firme: 'o Pele Firme', cozinha_4s: 'a Cozinha 4S' };
+$('#form-acesso').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const ativo = ev.submitter?.dataset.ativo === '1';
+  const email = $('#acesso-email').value.trim();
+  const acesso = $('#acesso-tipo').value;
+  if (ativo && acesso === 'tudo') return toast('Para liberar, escolha um acesso específico.');
+  if (!ativo && !confirm(`Bloquear ${NOMES_ACESSO[acesso]} de ${email}?`)) return;
+  try {
+    await api('/api/admin/acesso', { method: 'POST', body: { email, acesso, ativo } });
+    toast(`${ativo ? 'Liberado' : 'Bloqueado'}: ${NOMES_ACESSO[acesso]} de ${email}.`);
+    $('#busca').value = email;
+    carregarCompradoras();
+  } catch (e) {
+    if (e.status === 401) return sair();
+    toast(e.message);
+  }
+});
 
 $('#arquivo').addEventListener('change', async (ev) => {
   const f = ev.target.files[0];
