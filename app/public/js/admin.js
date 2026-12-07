@@ -103,7 +103,7 @@ $('#form-acesso').addEventListener('submit', async (ev) => {
   if (ativo && acesso === 'tudo') return toast('Para liberar, escolha um acesso específico.');
   if (!ativo && !confirm(`Bloquear ${NOMES_ACESSO[acesso]} de ${email}?`)) return;
   try {
-    await api('/api/admin/acesso', { method: 'POST', body: { email, acesso, ativo } });
+    await api('/api/admin/compradoras', { method: 'POST', body: { email, acesso, ativo } });
     toast(`${ativo ? 'Liberado' : 'Bloqueado'}: ${NOMES_ACESSO[acesso]} de ${email}.`);
     $('#busca').value = email;
     carregarCompradoras();
